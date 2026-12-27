@@ -21,7 +21,7 @@
   function ofKind(k) { return CAT.filter(function (a) { return a.kind === k; }); }
   function fileId(app, f) { return app.id + '-' + f.platform; }
   function released(app) { return (app.files || []).filter(function (f) { return f.file; }); }
-  function isOut(app) { return !!app.play || released(app).length > 0; }
+  function isOut(app) { return !!(app.play || app.repo) || released(app).length > 0; }
 
   var LS = (function () {          // localStorage that never throws (private mode, blocked storage)
     try { localStorage.setItem('_t', '1'); localStorage.removeItem('_t'); return localStorage; }
@@ -279,6 +279,7 @@
     return '<a class="' + cls + '" href="' + esc(f.file) + '" download data-dl data-app="' + esc(app.id) + '" data-plat="' + esc(f.platform) + '">' + icon(ic) + label + '</a>';
   }
   function playButton(app) {
+    if (app.repo) return '<a class="btn btn-primary" href="' + esc(app.repo) + '" target="_blank" rel="noopener">' + icon('i-arrow') + 'View on GitHub</a>';
     return app.play ? '<a class="btn btn-primary" href="' + esc(app.play) + '" target="_blank" rel="noopener">' + icon('i-store') + 'Google Play</a>' : '';
   }
   function cardHTML(app) {
@@ -297,7 +298,7 @@
       '<ul class="facts">' + factsFor(app).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<div class="actions">' + playButton(app) + (app.files || []).map(function (f, i) { return dlButton(app, f, !app.play && i === 0); }).join('') + '</div>' +
       '<a class="more-link" href="' + url + '">Details' + (Backend.on ? ' &amp; reviews' : '') + icon('i-arrow') + '</a>' +
-      (app.play ? '' : '<p class="store-line">' + icon('i-store') + 'Google Play listing coming soon</p>') + '</div></article>';
+      (app.play || app.repo ? '' : '<p class="store-line">' + icon('i-store') + 'Google Play listing coming soon</p>') + '</div></article>';
   }
   function renderGrid(host, kind) {
     var apps = ofKind(kind);
@@ -543,7 +544,8 @@
         (f.sha256 ? '<details class="sha"><summary>SHA-256 checksum</summary><code>' + esc(f.sha256) + '</code></details>' : '') + '</div>';
     }).join('');
     if (app.play) files = '<div class="dl-row"><div class="dl-top">' + playButton(app) + '<div class="dl-info">Installs and updates from the store</div></div></div>' + files;
-    var help = !app.play ? 'Not on a store yet, so your device asks once before installing.'
+    if (app.repo) files = '<div class="dl-row"><div class="dl-top">' + playButton(app) + '<div class="dl-info">Source code and build steps</div></div></div>';
+    var help = app.repo ? '' : !app.play ? 'Not on a store yet, so your device asks once before installing.'
       : released(app).some(function (f) { return f.platform === 'android'; }) ? 'The Android button is the same app as a direct APK. To move from that APK to Google Play, uninstall it first.'
       : released(app).length ? 'Direct downloads ask once before installing.' : '';
 
@@ -555,7 +557,7 @@
       '<p class="d-desc">' + esc(app.desc) + '</p>' +
       (app.features ? '<ul class="d-features">' + app.features.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
       '<ul class="facts">' + factsFor(app).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
-      '<aside class="dl-panel" aria-label="Downloads"><h2>' + (released(app).length ? 'Download' : 'Get the game') + '</h2>' + files +
+      '<aside class="dl-panel" aria-label="Downloads"><h2>' + (released(app).length ? 'Download' : app.repo ? 'Get it' : 'Get the game') + '</h2>' + files +
       (app.note ? '<p class="dl-note">' + esc(app.note) + '</p>' : '') +
       (help ? '<p class="dl-note">' + help + ' See <a class="ulink" href="help.html">install help</a>.</p>' : '') + '</aside></div></div>' +
       (app.shots ? '<section class="section" aria-labelledby="shots-title"><div class="wrap"><div class="section-head"><div><div class="kicker">Screenshots</div><h2 id="shots-title">A look inside</h2></div>' +

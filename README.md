@@ -38,6 +38,8 @@ Repository **Settings → Pages → Build and deployment → Deploy from a branc
 
 Set `play` to the Google Play URL once an app is listed; it gets a Google Play button, and `files: []` is fine if there is no direct download.
 
+For something shared as source code, set `repo` to its GitHub URL and `files: []`.
+
 A released app or game also takes `problem` (the question shown big in the home slideshow) and `solution` (one line answering it). `features`, `note` and `shots` are optional extras for its detail page.
 
 A file with `file: ''` shows as a greyed-out **Soon** button.

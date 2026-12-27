@@ -13,6 +13,7 @@
   Cards without a screenshot use  art: { tint, glyph }  (tint = CSS class t-<tint>, glyph = icon id i-<glyph>).
   Released apps and games also need  problem: and solution:  (the home page slideshow).
   play: the Google Play URL, once an app is listed there (files: [] if there is no direct download).
+  repo: a source code URL, for something offered from GitHub instead of a download (files: []).
   The detail page also shows these when an entry has them:  features: [text], note: text (in the download
   box), shots: [{ src, alt }] (screenshot strip).
   Keep every id lowercase letters, numbers and hyphens only (it is also the key in the reviews database).
@@ -126,6 +127,35 @@ window.SUDUMANN_CATALOG = [
       { platform: 'android', file: 'downloads/OGFlac.apk', version: '1.9.0', min: '7.0', size: '6.8 MB', sha256: '6da12ace53b98bae33887b738937937dde418e6c4fdae95f7f3d24b2a0fcd94d' },
       { platform: 'windows', file: 'downloads/OGFlac-Setup.exe', version: '1.3.0', size: '46.8 MB', sha256: 'a3250d0946d47e557a21085f1472431e37bc6bfb0828b7f901044a6c8c453a86' }
     ]
+  },
+  {
+    id: 'jmeter-reloaded', kind: 'app', name: 'JMeter Reloaded', kicker: 'Load testing · Desktop',
+    problem: 'Load testing in a tool that feels dated, with reports that never say pass or fail?',
+    solution: 'A modern take on Apache JMeter, with a live dashboard and reports that can fail a build when a limit is missed.',
+    desc: 'An unofficial, modernised fork of Apache JMeter with new themes, a project explorer and tabs, and interactive reports. Your .jmx test plans, plugins and command line work as before.',
+    cover: 'assets/img/jmeter-reloaded/live-dashboard-dark.png', coverAlt: 'JMeter Reloaded running a test with the Live Dashboard open',
+    icon: 'assets/img/icon-jmeter-reloaded.png',
+    repo: 'https://github.com/Sudumann/JMeter.Reloaded',
+    extras: ['Open source', 'Java 17+'],
+    features: [
+      'Six themes, a command palette and a VS Code style explorer',
+      'Live Dashboard inside JMeter while the test runs',
+      'Interactive HTML report that works offline',
+      'Pass or fail limits, and comparison with an earlier run',
+      'AI assistant that drafts test plans, with your own API key or Ollama',
+      'Bundled plugins, including Custom Thread Groups and PerfMon'
+    ],
+    note: 'Not an official Apache Software Foundation release. Apache JMeter is a trademark of the Apache Software Foundation.',
+    shots: [
+      { src: 'assets/img/jmeter-reloaded/live-dashboard-dark.png', alt: 'Live Dashboard during a test run' },
+      { src: 'assets/img/jmeter-reloaded/main-light.png', alt: 'Main window in the Soft Light theme' },
+      { src: 'assets/img/jmeter-reloaded/command-palette.png', alt: 'Command palette' },
+      { src: 'assets/img/jmeter-reloaded/report-overview-light.png', alt: 'HTML report overview' },
+      { src: 'assets/img/jmeter-reloaded/report-limits.png', alt: 'Limits kept and missed in the report (simulated results)' },
+      { src: 'assets/img/jmeter-reloaded/ai-assistant.png', alt: 'AI assistant beside the editor' },
+      { src: 'assets/img/jmeter-reloaded/plugin-thread-group.png', alt: 'Ultimate Thread Group plugin' }
+    ],
+    files: []
   },
   {
     id: 'lunch-tube', kind: 'app', name: 'Lunch Tube Tamil', kicker: 'Entertainment · Tamil',
