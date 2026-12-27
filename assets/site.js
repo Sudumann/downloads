@@ -21,6 +21,7 @@
   function ofKind(k) { return CAT.filter(function (a) { return a.kind === k; }); }
   function fileId(app, f) { return app.id + '-' + f.platform; }
   function released(app) { return (app.files || []).filter(function (f) { return f.file; }); }
+  function isOut(app) { return !!app.play || released(app).length > 0; }
 
   var LS = (function () {          // localStorage that never throws (private mode, blocked storage)
     try { localStorage.setItem('_t', '1'); localStorage.removeItem('_t'); return localStorage; }
@@ -256,17 +257,19 @@
     });
     return out.concat(app.extras || []);
   }
+  /* store-hosted art (Google Play) is often refused when the request says which site it is for */
+  function ext(src) { return /^https:/.test(src) ? ' referrerpolicy="no-referrer"' : ''; }
   function artHTML(app) {
     return '<div class="art t-' + esc(app.art.tint) + '" role="img" aria-label="' + esc(app.name) + '"><div class="tile">' + icon('i-' + app.art.glyph) + '</div></div>';
   }
   function iconHTML(app) {
     return app.icon
-      ? '<div class="app-icon"><img src="' + esc(app.icon) + '" width="48" height="48" alt=""></div>'
+      ? '<div class="app-icon"><img src="' + esc(app.icon) + '"' + ext(app.icon) + ' width="48" height="48" alt=""></div>'
       : '<div class="app-icon glyph t-' + esc(app.art.tint) + '">' + icon('i-' + app.art.glyph) + '</div>';
   }
   function mediaHTML(app) {
     return app.cover
-      ? '<img src="' + esc(app.cover) + '" width="960" height="600" loading="lazy" decoding="async" alt="' + esc(app.coverAlt || app.name) + '">'
+      ? '<img src="' + esc(app.cover) + '"' + ext(app.cover) + (app.coverFit === 'contain' ? ' class="fit"' : '') + ' width="960" height="600" loading="lazy" decoding="async" alt="' + esc(app.coverAlt || app.name) + '">'
       : artHTML(app);
   }
   function dlButton(app, f, primary) {
@@ -274,6 +277,9 @@
     var cls = 'btn ' + (primary ? 'btn-primary' : 'btn-secondary');
     if (!f.file) return '<a class="' + cls + '" data-dl aria-disabled="true" role="link" title="Download available soon">' + icon(ic) + label + '<span class="soon">Soon</span></a>';
     return '<a class="' + cls + '" href="' + esc(f.file) + '" download data-dl data-app="' + esc(app.id) + '" data-plat="' + esc(f.platform) + '">' + icon(ic) + label + '</a>';
+  }
+  function playButton(app) {
+    return app.play ? '<a class="btn btn-primary" href="' + esc(app.play) + '" target="_blank" rel="noopener">' + icon('i-store') + 'Google Play</a>' : '';
   }
   function cardHTML(app) {
     if (app.kind === 'soon') {
@@ -289,9 +295,9 @@
       '<p class="card-desc">' + esc(app.desc) + '</p>' +
       '<div class="card-meta" data-meta="' + esc(app.id) + '"' + (Backend.on ? '' : ' hidden') + '></div>' +
       '<ul class="facts">' + factsFor(app).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
-      '<div class="actions">' + (app.files || []).map(function (f, i) { return dlButton(app, f, i === 0); }).join('') + '</div>' +
+      '<div class="actions">' + playButton(app) + (app.files || []).map(function (f, i) { return dlButton(app, f, !app.play && i === 0); }).join('') + '</div>' +
       '<a class="more-link" href="' + url + '">Details' + (Backend.on ? ' &amp; reviews' : '') + icon('i-arrow') + '</a>' +
-      '<p class="store-line">' + icon('i-store') + 'Google Play listing coming soon</p></div></article>';
+      (app.play ? '' : '<p class="store-line">' + icon('i-store') + 'Google Play listing coming soon</p>') + '</div></article>';
   }
   function renderGrid(host, kind) {
     var apps = ofKind(kind);
@@ -308,7 +314,7 @@
           var dl = appDownloads(app), parts = [];
           if (r.n) parts.push('<span class="rate-link">' + starsHTML(r.avg) + '<span>' + (Math.round(r.avg * 10) / 10) + ' (' + fmt(r.n) + ')</span></span>');
           else parts.push('<a class="rate-link" href="app.html?id=' + encodeURIComponent(app.id) + '#review">Be the first to review</a>');
-          parts.push('<span>' + icon('i-download') + ' ' + fmt(dl) + (dl === 1 ? ' download' : ' downloads') + '</span>');
+          if (released(app).length) parts.push('<span>' + icon('i-download') + ' ' + fmt(dl) + (dl === 1 ? ' download' : ' downloads') + '</span>');
           el.innerHTML = parts.join('');
         });
       });
@@ -387,7 +393,7 @@
       '<p class="card-kicker">' + (app.kind === 'game' ? 'Game · ' : 'App · ') + esc(app.kicker) + '</p></div></div>' +
       '<p class="slide-problem">' + esc(app.problem || app.desc) + '</p>' +
       (app.solution ? '<p class="slide-solution">' + esc(app.solution) + '</p>' : '') +
-      '<div class="slide-actions">' + released(app).map(function (f, n) { return dlButton(app, f, n === 0); }).join('') +
+      '<div class="slide-actions">' + playButton(app) + released(app).map(function (f, n) { return dlButton(app, f, !app.play && n === 0); }).join('') +
       '<a class="btn btn-ghost" href="' + url + '">Details' + icon('i-arrow') + '</a></div></div>' +
       '<a class="slide-media" href="' + url + '" tabindex="-1" aria-hidden="true">' +
       (i ? mediaHTML(app) : mediaHTML(app).replace(' loading="lazy"', '')) + '</a></div>';
@@ -446,7 +452,7 @@
     mark(0); paintPlay(); restart();
   }
   function renderHome() {
-    var apps = CAT.filter(function (a) { return a.kind !== 'soon' && released(a).length; });
+    var apps = CAT.filter(function (a) { return a.kind !== 'soon' && isOut(a); });
     var first = byId(window.SUDUMANN_FEATURED);
     if (first) apps = [first].concat(apps.filter(function (a) { return a !== first; }));
     var host = $('[data-slider]'); if (host && apps.length) initSlider(host, apps);
@@ -475,7 +481,7 @@
       var n = (S.dl && S.dl[el.getAttribute('data-dlcount')]) || 0;
       el.textContent = fmt(n) + (n === 1 ? ' download' : ' downloads'); if (f) el.hidden = false;
     });
-    var tot = $('[data-total-dl]'); if (tot) { var n2 = appDownloads(cur); tot.innerHTML = icon('i-download') + ' ' + fmt(n2) + (n2 === 1 ? ' download' : ' downloads'); }
+    var tot = $('[data-total-dl]'); if (tot && released(cur).length) { var n2 = appDownloads(cur); tot.innerHTML = icon('i-download') + ' ' + fmt(n2) + (n2 === 1 ? ' download' : ' downloads'); }
   }
   function reviewHTML(r) {
     var d = r.ts ? new Date(r.ts) : null;
@@ -532,10 +538,14 @@
       if (f.version) meta.push('v' + f.version);
       if (f.platform === 'android' && f.min) meta.push('Android ' + f.min + '+');
       if (f.size) meta.push(f.size);
-      return '<div class="dl-row"><div class="dl-top">' + dlButton(app, f, i === 0) + '<div class="dl-info">' + (f.file ? esc(meta.join(' · ')) : 'Not available yet') + '</div></div>' +
+      return '<div class="dl-row"><div class="dl-top">' + dlButton(app, f, !app.play && i === 0) + '<div class="dl-info">' + (f.file ? esc(meta.join(' · ')) : 'Not available yet') + '</div></div>' +
         (f.file && Backend.on ? '<p class="dl-count" data-dlcount="' + esc(fileId(app, f)) + '" hidden></p>' : '') +
         (f.sha256 ? '<details class="sha"><summary>SHA-256 checksum</summary><code>' + esc(f.sha256) + '</code></details>' : '') + '</div>';
     }).join('');
+    if (app.play) files = '<div class="dl-row"><div class="dl-top">' + playButton(app) + '<div class="dl-info">Installs and updates from the store</div></div></div>' + files;
+    var help = !app.play ? 'Not on a store yet, so your device asks once before installing.'
+      : released(app).some(function (f) { return f.platform === 'android'; }) ? 'The Android button is the same app as a direct APK. To move from that APK to Google Play, uninstall it first.'
+      : released(app).length ? 'Direct downloads ask once before installing.' : '';
 
     host.innerHTML =
       '<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="' + back[0] + '">' + back[1] + '</a> / ' + esc(app.name) + '</nav>' +
@@ -545,12 +555,12 @@
       '<p class="d-desc">' + esc(app.desc) + '</p>' +
       (app.features ? '<ul class="d-features">' + app.features.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
       '<ul class="facts">' + factsFor(app).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
-      '<aside class="dl-panel" aria-label="Downloads"><h2>Download</h2>' + files +
+      '<aside class="dl-panel" aria-label="Downloads"><h2>' + (released(app).length ? 'Download' : 'Get the game') + '</h2>' + files +
       (app.note ? '<p class="dl-note">' + esc(app.note) + '</p>' : '') +
-      '<p class="dl-note">Not on a store yet, so your device asks once before installing. See <a class="ulink" href="help.html">install help</a>.</p></aside></div></div>' +
+      (help ? '<p class="dl-note">' + help + ' See <a class="ulink" href="help.html">install help</a>.</p>' : '') + '</aside></div></div>' +
       (app.shots ? '<section class="section" aria-labelledby="shots-title"><div class="wrap"><div class="section-head"><div><div class="kicker">Screenshots</div><h2 id="shots-title">A look inside</h2></div>' +
         '<p>Tap a picture to see it full size.</p></div><div class="shots" tabindex="0" role="group" aria-label="Screenshots, scroll sideways">' +
-        app.shots.map(function (s) { return '<a href="' + esc(s.src) + '" target="_blank" rel="noopener"><img src="' + esc(s.src) + '" alt="' + esc(s.alt) + '" loading="lazy" decoding="async"></a>'; }).join('') +
+        app.shots.map(function (s) { return '<a href="' + esc(s.src) + '" target="_blank" rel="noopener noreferrer"><img src="' + esc(s.src) + '"' + ext(s.src) + ' alt="' + esc(s.alt) + '" loading="lazy" decoding="async"></a>'; }).join('') +
         '</div></div></section>' : '') +
       (Backend.on ? '<section class="section" id="review" aria-labelledby="rv-title"><div class="wrap"><div class="section-head"><div><div class="kicker">Reviews</div><h2 id="rv-title">What people say</h2></div>' +
         '<p>Tried ' + esc(app.name) + '? Tell others how it went.</p></div><div class="reviews"><div><div class="rv-box" data-summary></div><div class="rv-box" data-form></div></div>' +

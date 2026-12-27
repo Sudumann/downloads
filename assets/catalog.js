@@ -12,6 +12,7 @@
   kind: 'game' | 'app' | 'soon'   (soon = shown on the Coming soon page, no downloads yet)
   Cards without a screenshot use  art: { tint, glyph }  (tint = CSS class t-<tint>, glyph = icon id i-<glyph>).
   Released apps and games also need  problem: and solution:  (the home page slideshow).
+  play: the Google Play URL, once an app is listed there (files: [] if there is no direct download).
   The detail page also shows these when an entry has them:  features: [text], note: text (in the download
   box), shots: [{ src, alt }] (screenshot strip).
   Keep every id lowercase letters, numbers and hyphens only (it is also the key in the reviews database).
@@ -30,14 +31,67 @@ window.SUDUMANN_CATALOG = [
     ]
   },
   {
+    id: 'cereal-pawer', kind: 'game', name: 'Cereal Pawer', kicker: 'Action · Stealth',
+    problem: 'Want a few minutes of sneaky fun, even with no signal?',
+    solution: 'Play a masked cat who steals the cereal while the house sleeps. Hide, freeze and tiptoe past everyone.',
+    desc: 'A sneaky cat stealth game. Meet Mittai, a masked kitty with a sweet tooth, and steal the breakfast cereal while the whole house sleeps.',
+    cover: 'https://play-lh.googleusercontent.com/pcsb/AEecphaDHyQWyf-WidP4nnIyi_yjr_KXnt2Xs4P_PxuSA2kKSefdGbnEssDEKzW6kHAocIZd1H91zCTsh8P3Yt1c9dKMYAI-cJui=w1052-h592', coverAlt: 'Cereal Pawer gameplay',
+    icon: 'https://play-lh.googleusercontent.com/pcsb/AEecphb62JRh9h-KbjgwnEqgmXmkQ2mW0B4g34M-l5yKm7i32lC93PPGzFc75n8YFNm4YqS6PU4AkAVVyy7PpBnFcx4uJUEzTJ_Y=s192',
+    play: 'https://play.google.com/store/apps/details?id=com.sudumann.cerealpawer',
+    extras: ['Contains ads', 'Works offline'],
+    features: [
+      'Hand-built stealth levels across story chapters',
+      'Easy touch controls: change lanes, hide and Paw-nap sleepy people',
+      'Up to 3 stars per level',
+      'Costume cats and upgrades bought with Cereal Coins',
+      'Comic-style story panels with a sprinkling of Tamil Nadu charm',
+      'No account needed, and progress is saved on your phone'
+    ],
+    shots: [
+      { src: 'https://play-lh.googleusercontent.com/pcsb/AEecphaDHyQWyf-WidP4nnIyi_yjr_KXnt2Xs4P_PxuSA2kKSefdGbnEssDEKzW6kHAocIZd1H91zCTsh8P3Yt1c9dKMYAI-cJui=w1052-h592', alt: 'Cereal Pawer screenshot 1' },
+      { src: 'https://play-lh.googleusercontent.com/pcsb/AEecphZMyTrBjSvGy51r62VCANaI6TP1AQMs8SVgoc1aBFxs1M4AxSwAYnJ_gkQaVmYM-Z_X855M5qLOnZ0MGJ9_lNFZX41QGQ=w1052-h592', alt: 'Cereal Pawer screenshot 2' },
+      { src: 'https://play-lh.googleusercontent.com/pcsb/AEecphaAFW-bmBxOkAloy1DMJ_jZ9o3ufip9Rn7lMObQYL6wZXWtU440rOTiDayZyJpMFfplKaIEs7oLoKO3-cw8Suj_EXqPs4k=w1052-h592', alt: 'Cereal Pawer screenshot 3' },
+      { src: 'https://play-lh.googleusercontent.com/pcsb/AEecphYscrXFSksM773SlnCkGOE7fNBew7FDq1yTjbji50kl7GdZBVg9KA0RmIsiqCODt8O6N7-6yExiWJB1GIsCzVo6tbrfNA=w1052-h592', alt: 'Cereal Pawer screenshot 4' },
+      { src: 'https://play-lh.googleusercontent.com/pcsb/AEecpha5DwZ2Xg3Ibur7dlwueJ7EYeZMeSrAFwFFi8PWevFX66zc6SKt89tytYuv-iOKTExAaG8gfrm1nap9uUTuMYzgACdoy7w=w1052-h592', alt: 'Cereal Pawer screenshot 5' }
+    ],
+    files: []
+  },
+  {
+    id: 'allergic-panda', kind: 'game', name: 'Allergic Panda', kicker: 'Casual · Family',
+    problem: 'Looking for a calm game the whole family can play?',
+    solution: 'Swipe Pip the panda to catch safe snacks and dodge allergens, with no timer and no harsh game over.',
+    desc: 'A warm, hand-drawn, swipe-to-catch adventure. Pip is a brave little panda born with a tummy full of allergies: catch the safe snacks and dodge the rest.',
+    cover: 'https://play-lh.googleusercontent.com/2epadyaXtjxerkVV3Sj0hCBn6LpWQDJ56Q60TYNqj7o-TXGdJp6EeQNCtS0UvGU9AvDD0AqCsOicten-MIu0nA=w1052-h592', coverAlt: 'Allergic Panda title screen', coverFit: 'contain',
+    icon: 'https://play-lh.googleusercontent.com/MqdNoS1M13r98i7rIbD1t7y-k2Bz3ZSOuJkZkyXNTNGuRumzIEhu4Uw7o2c6fR3SIFH_D07QJQYh2gVYDooQW0w=s192',
+    play: 'https://play.google.com/store/apps/details?id=com.allergicpanda.game',
+    extras: ['Contains ads'],
+    features: [
+      'One simple rule: catch safe food, dodge allergens',
+      '8 storybook worlds with 120 gentle levels',
+      'A new animal friend in each world',
+      'No timer pressure and nothing lost when you miss a snack'
+    ],
+    shots: [
+      { src: 'https://play-lh.googleusercontent.com/2epadyaXtjxerkVV3Sj0hCBn6LpWQDJ56Q60TYNqj7o-TXGdJp6EeQNCtS0UvGU9AvDD0AqCsOicten-MIu0nA=w1052-h592', alt: 'Allergic Panda screenshot 1' },
+      { src: 'https://play-lh.googleusercontent.com/1OURHufBHo9kWD3WhlOLmms_N4MvLtMk8Wzz08n15iapn01u3URO77Ve-tpAPEVcwtunxzL_Xw6lffKcdDsz=w1052-h592', alt: 'Allergic Panda screenshot 2' },
+      { src: 'https://play-lh.googleusercontent.com/se2FPDKcDfcUpybeMe08NmHPav5rxUholk-8pKzrhkM2nyRDJeFN4aKpFqhb3a3kq-ebyGlq_ZLs5iJgb3DPHZ0=w1052-h592', alt: 'Allergic Panda screenshot 3' },
+      { src: 'https://play-lh.googleusercontent.com/prccg5A_61XbDnVWbL23X_0y5rGk-sUVzx-BOSsV2S8_gZVMNHcuBbhS8quGnfQ6swBzyy2Z-P8yFRhLhwnZ7_8=w1052-h592', alt: 'Allergic Panda screenshot 4' },
+      { src: 'https://play-lh.googleusercontent.com/Smtg9-9aQUvDOWR6FbSB4CCv8P6KDSyhTNgTJkIZwCDJY0jXBhn6nGXc-A26pJATUZusBbHiVYFM_W1X1Jxz3g=w1052-h592', alt: 'Allergic Panda screenshot 5' },
+      { src: 'https://play-lh.googleusercontent.com/0-kfXiL42LUh0OtcogXAE-LLMSF6RzRFVUW1rdL1mjDIHQ_k5O3ZofJJuIDYkr0wHV9sQ0m7glGAscBnGURD=w1052-h592', alt: 'Allergic Panda screenshot 6' },
+      { src: 'https://play-lh.googleusercontent.com/BwMt7HrQ0EJ5vm2JxzvR5mX43XorYzlXI7EEnuPjWgkxmLhveCL_MzO25Rl1P0kc75ohpSHTo_NlGGZLzs4vzA=w1052-h592', alt: 'Allergic Panda screenshot 7' }
+    ],
+    files: []
+  },
+  {
     id: 'neon-flytron', kind: 'game', name: 'Neon Flytron', kicker: 'Arcade · Survival',
     problem: 'A few spare minutes and no signal?',
     solution: 'A survival run that plays offline and asks for no permissions. Dodge drones and mines and beat your best time.',
     desc: 'Steer a neon spacecraft through drones, mines and a collapsing shockwave ring. Grab reactor cells, stay in the clear and beat your best time. Plays offline, asks for no permissions.',
     cover: 'assets/img/neon-flytron.webp', coverAlt: 'Neon Flytron — endless space survival',
     icon: 'assets/img/icon-neon-flytron.webp',
+    play: 'https://play.google.com/store/apps/details?id=com.buttermilkstudios.neonflytron',
     files: [
-      { platform: 'android', file: 'downloads/NeonFlytron.apk', version: '1.0.2', min: '8.0', size: '890 KB', sha256: 'ecb5df25a51ea6a230aa51f792d0d57a90d44991e2135f2ac086d242450d01c9' }
+      { platform: 'android', file: 'downloads/NeonFlytron.apk', version: '1.0.1', min: '8.0', size: '890 KB', sha256: 'ecb5df25a51ea6a230aa51f792d0d57a90d44991e2135f2ac086d242450d01c9' }
     ]
   },
 
@@ -67,6 +121,7 @@ window.SUDUMANN_CATALOG = [
       { src: 'assets/img/og-flac/pc-now-playing.jpg', alt: 'OG Flac for Windows: Now Playing and Up Next' },
       { src: 'assets/img/og-flac/pc-vu-meters.jpg', alt: 'OG Flac for Windows: analog VU meters' }
     ],
+    play: 'https://play.google.com/store/apps/details?id=com.sudumann.ogflac',
     files: [
       { platform: 'android', file: 'downloads/OGFlac.apk', version: '1.9.0', min: '7.0', size: '6.8 MB', sha256: '6da12ace53b98bae33887b738937937dde418e6c4fdae95f7f3d24b2a0fcd94d' },
       { platform: 'windows', file: 'downloads/OGFlac-Setup.exe', version: '1.3.0', size: '46.8 MB', sha256: 'a3250d0946d47e557a21085f1472431e37bc6bfb0828b7f901044a6c8c453a86' }
