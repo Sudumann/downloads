@@ -60,6 +60,8 @@
     '<symbol id="i-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>' +
     '<symbol id="i-heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.6s-8-4.9-8-10.7A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 8 2.7c0 5.8-8 10.7-8 10.7Z"/></symbol>' +
     '<symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>' +
+    '<symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5Z"/></symbol>' +
+    '<symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z"/></symbol>' +
     '<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>' +
     '</defs></svg>';
 
@@ -377,17 +379,78 @@
     main.insertBefore(w, main.firstChild);
   }
 
-  /* ------------------------------------------------------------------ home page */
-  function renderHome() {
-    var app = byId(window.SUDUMANN_FEATURED) || ofKind('game')[0], host = $('[data-featured]');
-    if (app && host) {
-      var f = released(app)[0];
-      host.innerHTML = '<div class="media"><img src="' + esc(app.cover || '') + '" width="960" height="600" alt="' + esc(app.coverAlt || app.name) + '" fetchpriority="high"><span class="badge-new">Latest release</span></div>' +
-        '<div class="body">' + iconHTML(app) + '<div class="meta-txt"><h2><a href="app.html?id=' + encodeURIComponent(app.id) + '">' + esc(app.name) + '</a></h2><p>' +
-        esc(app.kicker.split(' · ')[0]) + (f && f.version ? ' · v' + esc(f.version) : '') + (f && f.min ? ' · Android ' + esc(f.min) + '+' : '') + '</p></div>' +
-        (f ? '<a class="btn btn-primary btn-sm" href="' + esc(f.file) + '" download data-dl data-app="' + esc(app.id) + '" data-plat="' + esc(f.platform) + '">' + icon('i-download') + 'Download</a>' : '') + '</div>';
+  /* ------------------------------------------------------------------ home page: slideshow + grids */
+  function slideHTML(app, i, total) {
+    var url = 'app.html?id=' + encodeURIComponent(app.id);
+    return '<div class="slide" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + total + ': ' + esc(app.name) + '">' +
+      '<div class="slide-text"><div class="slide-id">' + iconHTML(app) + '<div><h2><a href="' + url + '">' + esc(app.name) + '</a></h2>' +
+      '<p class="card-kicker">' + (app.kind === 'game' ? 'Game · ' : 'App · ') + esc(app.kicker) + '</p></div></div>' +
+      '<p class="slide-problem">' + esc(app.problem || app.desc) + '</p>' +
+      (app.solution ? '<p class="slide-solution">' + esc(app.solution) + '</p>' : '') +
+      '<div class="slide-actions">' + released(app).map(function (f, n) { return dlButton(app, f, n === 0); }).join('') +
+      '<a class="btn btn-ghost" href="' + url + '">Details' + icon('i-arrow') + '</a></div></div>' +
+      '<a class="slide-media" href="' + url + '" tabindex="-1" aria-hidden="true">' +
+      (i ? mediaHTML(app) : mediaHTML(app).replace(' loading="lazy"', '')) + '</a></div>';
+  }
+  function initSlider(host, apps) {
+    var total = apps.length;
+    host.innerHTML = '<div class="slides" tabindex="0" aria-live="off">' + apps.map(function (a, i) { return slideHTML(a, i, total); }).join('') + '</div>' +
+      '<div class="slide-nav"><button type="button" class="slide-btn" data-prev aria-label="Previous slide">' + icon('i-chev', 'left') + '</button>' +
+      '<div class="dots">' + apps.map(function (a, i) { return '<button type="button" data-go="' + i + '" aria-label="Show ' + esc(a.name) + '"></button>'; }).join('') + '</div>' +
+      '<button type="button" class="slide-btn" data-next aria-label="Next slide">' + icon('i-chev', 'right') + '</button>' +
+      '<button type="button" class="slide-btn" data-play></button></div>';
+    var track = $('.slides', host), slides = $$('.slide', host), dots = $$('[data-go]', host), play = $('[data-play]', host);
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var at = 0, paused = false, hover = false, focus = false, timer;
+    function mark(i) {
+      at = i;
+      dots.forEach(function (d, n) { d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
+      slides.forEach(function (s, n) { s.inert = n !== i; });      // keep hidden slides out of the tab order
     }
-    $$('[data-count-kind]').forEach(function (el) { el.textContent = ofKind(el.getAttribute('data-count-kind')).length; });
+    function go(i) {
+      i = (i + total) % total; mark(i);
+      track.scrollTo({ left: i * track.clientWidth, behavior: still ? 'auto' : 'smooth' });
+      restart();
+    }
+    function restart() {
+      clearTimeout(timer);
+      if (!paused && !hover && !focus && !document.hidden) timer = setTimeout(function () { go(at + 1); }, 6000);
+    }
+    function paintPlay() {
+      play.innerHTML = icon(paused ? 'i-play' : 'i-pause');
+      play.setAttribute('aria-label', paused ? 'Start the slideshow' : 'Pause the slideshow');
+    }
+    var settle;
+    track.addEventListener('scroll', function () {                 // swipes and trackpads move the track directly
+      clearTimeout(settle);
+      settle = setTimeout(function () {
+        var i = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+        if (i !== at) { mark(i); restart(); }
+      }, 120);
+    }, { passive: true });
+    host.addEventListener('click', function (e) {
+      var d = e.target.closest('[data-go]');
+      if (d) go(+d.getAttribute('data-go'));
+      else if (e.target.closest('[data-prev]')) go(at - 1);
+      else if (e.target.closest('[data-next]')) go(at + 1);
+      else if (e.target.closest('[data-play]')) { paused = !paused; focus = false; paintPlay(); restart(); }
+    });
+    host.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; restart(); } });
+    host.addEventListener('pointerleave', function () { hover = false; restart(); });
+    track.addEventListener('touchstart', function () { clearTimeout(timer); }, { passive: true });
+    track.addEventListener('touchend', restart, { passive: true });
+    host.addEventListener('focusin', function (e) { focus = e.target.matches(':focus-visible'); restart(); });
+    host.addEventListener('focusout', function () { focus = false; restart(); });
+    document.addEventListener('visibilitychange', restart);
+    window.addEventListener('resize', function () { track.scrollTo({ left: at * track.clientWidth, behavior: 'auto' }); });
+    mark(0); paintPlay(); restart();
+  }
+  function renderHome() {
+    var apps = CAT.filter(function (a) { return a.kind !== 'soon' && released(a).length; });
+    var first = byId(window.SUDUMANN_FEATURED);
+    if (first) apps = [first].concat(apps.filter(function (a) { return a !== first; }));
+    var host = $('[data-slider]'); if (host && apps.length) initSlider(host, apps);
+    $$('[data-grid]').forEach(function (g) { renderGrid(g, g.getAttribute('data-grid')); });
   }
 
   /* ------------------------------------------------------------------ install help: checksum table */
@@ -479,9 +542,16 @@
       '<div class="d-head">' + iconHTML(app) + '<div><h1>' + esc(app.name) + '</h1><p class="card-kicker">' + esc(app.kicker) + '</p>' +
       '<div class="d-meta" data-d-meta' + (Backend.on ? '' : ' hidden') + '></div></div></div>' +
       '<div class="d-grid"><div><div class="d-cover">' + mediaHTML(app).replace(' loading="lazy"', '') + '</div>' +
-      '<p class="d-desc">' + esc(app.desc) + '</p><ul class="facts">' + factsFor(app).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+      '<p class="d-desc">' + esc(app.desc) + '</p>' +
+      (app.features ? '<ul class="d-features">' + app.features.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+      '<ul class="facts">' + factsFor(app).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
       '<aside class="dl-panel" aria-label="Downloads"><h2>Download</h2>' + files +
+      (app.note ? '<p class="dl-note">' + esc(app.note) + '</p>' : '') +
       '<p class="dl-note">Not on a store yet, so your device asks once before installing. See <a class="ulink" href="help.html">install help</a>.</p></aside></div></div>' +
+      (app.shots ? '<section class="section" aria-labelledby="shots-title"><div class="wrap"><div class="section-head"><div><div class="kicker">Screenshots</div><h2 id="shots-title">A look inside</h2></div>' +
+        '<p>Tap a picture to see it full size.</p></div><div class="shots" tabindex="0" role="group" aria-label="Screenshots, scroll sideways">' +
+        app.shots.map(function (s) { return '<a href="' + esc(s.src) + '" target="_blank" rel="noopener"><img src="' + esc(s.src) + '" alt="' + esc(s.alt) + '" loading="lazy" decoding="async"></a>'; }).join('') +
+        '</div></div></section>' : '') +
       (Backend.on ? '<section class="section" id="review" aria-labelledby="rv-title"><div class="wrap"><div class="section-head"><div><div class="kicker">Reviews</div><h2 id="rv-title">What people say</h2></div>' +
         '<p>Tried ' + esc(app.name) + '? Tell others how it went.</p></div><div class="reviews"><div><div class="rv-box" data-summary></div><div class="rv-box" data-form></div></div>' +
         '<div class="rv-box" data-list><p class="rv-empty">Loading reviews…</p></div></div></div></section>' : '');
@@ -577,8 +647,7 @@
     if (page === 'help') renderChecksums();
     if (page === 'app') renderDetail();
 
-    if (page === 'games' || page === 'apps') paintMeta();
-    if (page === 'home') { /* featured card shows no counts; the full cards do */ }
+    if (page === 'home' || page === 'games' || page === 'apps') paintMeta();
     maybeNudge(page === 'app' ? (new URLSearchParams(location.search).get('id') || '').toLowerCase() : null);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript. No build step, frameworks or web fonts, so it lo
 
 | Page | What it shows |
 | --- | --- |
-| `index.html` | Home: latest release and links to every section |
+| `index.html` | Home: slideshow of every release (the problem it solves), then all apps and games |
 | `games.html` | All games |
 | `apps.html` | All apps and widgets |
 | `coming-soon.html` | Titles in development |
@@ -35,6 +35,8 @@ Repository **Settings → Pages → Build and deployment → Deploy from a branc
    certutil -hashfile downloads\OGFlac.apk SHA256
    ```
 3. Commit and push. Cards, the detail page and the checksum table all update. Download counts and reviews carry over, because they are stored per app id.
+
+A released app or game also takes `problem` (the question shown big in the home slideshow) and `solution` (one line answering it). `features`, `note` and `shots` are optional extras for its detail page.
 
 A file with `file: ''` shows as a greyed-out **Soon** button.
 

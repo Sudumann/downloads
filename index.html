@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SUDUMANN — Official game and app downloads</title>
-<meta name="description" content="Official downloads for SUDUMANN games and apps: Mirattal Adi, Neon Flytron, OG Flac, Dividend Tracker, Travel Companion, Info Wall and Old Nokia Widget. Android and Windows builds, straight from the developer.">
+<meta name="description" content="Official downloads for SUDUMANN games and apps: Mirattal Adi, Neon Flytron, OG Flac, Lunch Tube Tamil, SuduCut, Sqftly, Info Wall, Dividend Tracker and more. Android and Windows builds, straight from the developer.">
 <meta name="theme-color" content="#fafaf9">
 <meta name="color-scheme" content="light dark">
 <script>(function(){var d=document.documentElement,p='system';try{var s=localStorage.getItem('sdm-theme');if(s==='light'||s==='dark'||s==='night'||s==='system')p=s}catch(e){}var t=p;if(p==='system')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';d.setAttribute('data-theme',t);d.setAttribute('data-theme-pref',p);var c={light:'#fafaf9',dark:'#131315',night:'#000000'}[t];var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',c)})()</script>
@@ -13,14 +13,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SUDUMANN">
 <meta property="og:title" content="SUDUMANN — Official game and app downloads">
-<meta property="og:description" content="Official downloads for SUDUMANN games and apps: Mirattal Adi, Neon Flytron, OG Flac, Dividend Tracker, Travel Companion, Info Wall and Old Nokia Widget. Android and Windows builds, straight from the developer.">
+<meta property="og:description" content="Official downloads for SUDUMANN games and apps: Mirattal Adi, Neon Flytron, OG Flac, Lunch Tube Tamil, SuduCut, Sqftly, Info Wall, Dividend Tracker and more. Android and Windows builds, straight from the developer.">
 <meta property="og:image" content="https://sudumann.github.io/Downloads/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="assets/img/mirattal-adi.webp" type="image/webp">
-<link rel="stylesheet" href="assets/site.css?v=3">
-<script src="assets/config.js?v=3" defer></script>
-<script src="assets/catalog.js?v=3" defer></script>
-<script src="assets/site.js?v=3" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=5">
+<script src="assets/config.js?v=5" defer></script>
+<script src="assets/catalog.js?v=5" defer></script>
+<script src="assets/site.js?v=5" defer></script>
 </head>
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -43,28 +43,45 @@
 </header>
 
 <main id="main">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow"><span class="dot"></span>Official download hub</span>
-        <h1>Games and apps, straight from the studio.</h1>
-        <p class="lede">Every SUDUMANN release in one place — Android and Windows builds published here first, before they reach the stores.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="games.html">Browse games</a>
-          <a class="btn btn-secondary" href="apps.html">Browse apps</a>
-        </div>
-        <ul class="trust">
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Official builds only</li>
-          <li><svg aria-hidden="true"><use href="#i-hash"/></svg>SHA-256 checksum for every file</li>
-          <li><svg aria-hidden="true"><use href="#i-user"/></svg>No account or sign-up</li>
-        </ul>
-      </div>
-
-      <article class="featured" aria-label="Latest release" data-featured></article>
+  <h1 class="sr-only">SUDUMANN games and apps</h1>
+  <section class="showcase" aria-label="Games and apps" aria-roledescription="carousel">
+    <div class="wrap">
+      <div class="slider" data-slider></div>
+      <ul class="trust">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Official builds only</li>
+        <li><svg aria-hidden="true"><use href="#i-hash"/></svg><a class="ulink" href="help.html#verify">SHA-256 checksum for every file</a></li>
+        <li><svg aria-hidden="true"><use href="#i-user"/></svg>No account or sign-up</li>
+      </ul>
     </div>
   </section>
 
-  <div class="wrap">
+  <section class="section" aria-labelledby="apps-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Apps</div>
+          <h2 id="apps-title">Useful every day</h2>
+        </div>
+        <p>Music, video, money, building costs and home-screen tools.</p>
+      </div>
+      <div class="grid grid-4" data-grid="app"><noscript><p class="ns">Turn on JavaScript to see the downloads.</p></noscript></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="games-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Games</div>
+          <h2 id="games-title">Play something</h2>
+        </div>
+        <p>Action and arcade games for Android phones. <a class="ulink" href="coming-soon.html">See what is coming next</a>.</p>
+      </div>
+      <div class="grid" data-grid="game"><noscript><p class="ns">Turn on JavaScript to see the downloads.</p></noscript></div>
+    </div>
+  </section>
+
+  <div class="wrap section">
     <aside class="notice" aria-labelledby="play-title">
       <div class="notice-icon"><svg aria-hidden="true"><use href="#i-store"/></svg></div>
       <div>
@@ -75,44 +92,6 @@
       <a class="btn btn-secondary btn-sm" href="" data-optional target="_blank" rel="noopener">Follow on YouTube for launch news</a>
     </aside>
   </div>
-
-  <section class="section" aria-labelledby="explore-title">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="kicker">Explore</div>
-          <h2 id="explore-title">Find your download</h2>
-        </div>
-        <p>Pick a category, open any title for details and reviews.</p>
-      </div>
-      <div class="cats">
-        <a class="cat" href="games.html">
-          <div class="cat-icon"><svg aria-hidden="true"><use href="#i-pad"/></svg></div>
-          <h3>Games</h3>
-          <p><span data-count-kind="game">3</span> action and arcade games for Android phones and Windows PCs.</p>
-          <span class="go">Browse games <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        </a>
-        <a class="cat" href="apps.html">
-          <div class="cat-icon"><svg aria-hidden="true"><use href="#i-wall"/></svg></div>
-          <h3>Apps</h3>
-          <p><span data-count-kind="app">4</span> small, focused tools and home-screen widgets.</p>
-          <span class="go">Browse apps <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        </a>
-        <a class="cat" href="coming-soon.html">
-          <div class="cat-icon"><svg aria-hidden="true"><use href="#i-clock"/></svg></div>
-          <h3>Coming soon</h3>
-          <p><span data-count-kind="soon">3</span> more games in the works. See what we're building next.</p>
-          <span class="go">See what's next <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        </a>
-        <a class="cat" href="help.html">
-          <div class="cat-icon"><svg aria-hidden="true"><use href="#i-hash"/></svg></div>
-          <h3>Install help</h3>
-          <p>How to install an APK or Windows installer, and how to check a file's SHA-256.</p>
-          <span class="go">Read the guide <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        </a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="site-footer">
